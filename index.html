@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projection Interaction Theory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-DgcFfigV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BzVj4ZSU.css">
+</head>
+
+<body>
+  <div id="app"></div>
+  <div id="ui-container">
+    <div class="glass-panel">
+      <h1>Projection Interaction</h1>
+      <p>Explore projections in the first quadrant.</p>
+
+      <div class="control-group">
+        <h3>Object Type</h3>
+        <select id="object-type">
+          <option value="sphere">Sphere</option>
+          <option value="point">Point</option>
+          <option value="line">Line</option>
+          <option value="rect">Rectangle</option>
+          <option value="circle">Circle</option>
+          <option value="star">Star</option>
+          <option value="heart">Heart</option>
+          <option value="cylinder">Cylinder (圓柱)</option>
+          <option value="cone">Cone (圓錐)</option>
+          <option value="pyramid">Pyramid (角錐)</option>
+          <option value="cube">Cube (正方體)</option>
+          <option value="box">Box (長方體)</option>
+          <option value="lbox" selected>L-shape Box (L型)</option>
+          <option value="equation">Equation</option>
+        </select>
+      </div>
+
+      <div id="equation-input-container" class="control-group" style="display: none;">
+        <h3>2D Equation</h3>
+        <input type="text" id="equation-input" placeholder="e.g. y = x^2" value="y = x^2">
+        <small>Use x as variable</small>
+      </div>
+
+      <div class="control-group">
+        <h3>Projections</h3>
+        <div class="toggle-group">
+          <label><input type="checkbox" id="proj-x" checked> X-Axis (to YZ)</label>
+          <label><input type="checkbox" id="proj-y" checked> Y-Axis (to XZ)</label>
+          <label><input type="checkbox" id="proj-z" checked> Z-Axis (to XY)</label>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <h3>Camera Views</h3>
+        <div class="button-group">
+          <button id="view-front">Front (X)</button>
+          <button id="view-side">Side (Y)</button>
+          <button id="view-top">Top (Z)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <h3>Rotation Speed</h3>
+        <div class="slider-group">
+          <label>Yaw (Z) <input type="range" id="rot-yaw" min="-0.05" max="0.05" step="0.001" value="0.01"></label>
+          <label>Pitch (X) <input type="range" id="rot-pitch" min="-0.05" max="0.05" step="0.001" value="0"></label>
+          <label>Roll (Y) <input type="range" id="rot-roll" min="-0.05" max="0.05" step="0.001" value="0"></label>
+        </div>
+        <button id="reset-rotation" class="full-width-btn" style="margin-top: 10px;">Reset Position</button>
+      </div>
+
+      <div class="info-panel">
+        <p id="coords-info">Target Object at (x, y, z)</p>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
